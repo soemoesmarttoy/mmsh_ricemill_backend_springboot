@@ -1,6 +1,8 @@
 package com.mmsh.ricemill.backend.config;
 
 import com.mmsh.ricemill.backend.customer.CustomerService;
+import com.mmsh.ricemill.backend.product.Product;
+import com.mmsh.ricemill.backend.product.ProductRepository;
 import com.mmsh.ricemill.backend.customer.Customer;
 import com.mmsh.ricemill.backend.customer.CustomerRepository; // Adjust to your actual path
 import org.springframework.boot.CommandLineRunner;
@@ -12,6 +14,36 @@ import java.util.UUID;
 
 @Configuration
 public class DatabaseSeeder {
+      @Bean
+    CommandLineRunner seedDatabaseForProduct(ProductRepository productRepository) {
+        return args -> {
+             // Only seed data if the customer table is currently empty
+            if (productRepository.count() > 0) {
+                return;
+            }
+
+            UUID mockCompanyId = UUID.fromString("79059baf-a8e3-427f-83d8-13b048da7b40"); 
+            String[] names = { "ဗျော့", "ဆင်း", "နှံ"};
+            String[] cat1s = { "ဆန်သစ်", "ဆန်ဟောင်း", "ဆန်လတ်သစ်", "ဆန်လတ်ဟောင်း"};
+            String[] cat2s = { "ရိုးရိုး", "ရှယ်"};
+            String[] cat3s = { "vs" };
+            String[] cat4s = { "30", "28.5", "29"};
+            for(String name: names){
+                for(String cat1: cat1s){
+                    for(String cat2: cat2s){
+                        for(String cat3: cat3s){
+                            for(String cat4: cat4s){
+                                Product p = new Product(name, cat1, cat2, cat3, cat4, mockCompanyId);
+                                productRepository.save(p);                                
+                            }
+                        }
+                    }
+                }
+            } 
+            System.out.println("🎉 Successfully seeded some diverse products!");
+
+        };
+    }
 
     @Bean
     CommandLineRunner seedDatabase(CustomerRepository customerRepository) {
